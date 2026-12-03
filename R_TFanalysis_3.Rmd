@@ -1,0 +1,48 @@
+library(ArchR)
+addArchRThreads(threads = 8)
+
+proj <- addDeviationsMatrix(
+  ArchRProj = proj,
+  peakAnnotation = "Motif",
+  force = FALSE
+)
+
+getAvailableMatrices(proj)
+head(rownames(proj@assays$MotifMatrix))
+
+
+seTFmarker <- getMarkerFeatures(
+  ArchRProj = proj,
+  useMatrix = "MotifMatrix",
+  groupBy = "celltype",
+  bias = c("TSSEnrichment", "log10(nFrags)"),
+  testMethod = "wilcoxon"
+)
+
+
+markerTFList <- getMarkers(
+  seTFmarker,
+  cutOff = "FDR <= 0.05 & Log2FC >= 0.2",
+  returnList = TRUE
+)
+
+TFheat <- plotMarkers(
+  seMarker = seTFmarker,
+  markers = markerTFList,
+  cutOff = "FDR <= 0.05 & Log2FC >= 0.2",
+  transpose = TRUE
+)
+TFheat
+
+motifNames <- c()
+
+TFumap <- plotEmbedding(
+  ArchRProj = proj,
+  colorBy = "MotifMatrix",
+  name = motifNames,
+  embedding = "UMAP",
+  continuousSet = "blueYellow",
+  ncol = 3,
+  quantCut = c(0.02, 0.98) 
+)
+TFumap
