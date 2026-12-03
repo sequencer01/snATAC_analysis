@@ -1,0 +1,34 @@
+library(ArchR)
+addArchRThreads(threads = 8)
+
+proj <- loadArchRProject("archr_folder/")
+markerGenesList <- list(
+  Excitatory_neuron = c('SLC17A7','SLC17A6','SATB2','RBFOX3','NEUROD6','NEUROD2','FEZF2','NRGN','THY1','SYT1','CUX2','RORB','TLE4','CUX1','BCL11B','FOXP2','PCP4'),
+  Inhibitory_neuron = c('SLC6A1','SLC32A1','GAD1','GAD2','CCK','CALB2','VIP','FRMD7','SP8','VIPR2','ETV1','NTSR1','LHX8','ZIC4','MYO3A','PVALB','SST','CNR1'),
+  Oligodendrocyte = c('OLIG1','OLIG2','OLIG3','OPALIN','CLDN11','MOG','SOX10','MOBP','PLP1','MAG','MBP','ANLN','CARNS1','CLCA4','CTNNA3','PAIP2B','QDPR','SLAIN1','SOX2-OT','TMEM144','PDGFRA','TF','GALC','OSP'),
+  Astrocyte = c('GFAP','SLC7A10','SLC1A3','SLC1A2','AQP4','APOE','MFGE8','GJA1','S100B','ADGRV1','CLDN10','ETNPPL','PRSS35','RNF219-AS1','STON2','ALDH1L1','TPD52L1','BLBP','ALDOC','HEPACAM','STAT3','CHI3L1','CD276','EAAT2','GLS','ID3','NFIA','SOX9'),
+  Microglia = c('ITGAM','CD45','PTPRC','AIF1','CD68','CD40','P2RY12','TMEM119','CD33','GPR34','SOCS3','HEXB','OLFML3','CD163','CD169','SIGLEC1','ENTPD1','TGFB1','APBB1IP','SALL1','C1QB','HLA-DR','IBA1','C1QA','CCL4','ARHGAP25','ATP8B4','FAM105A','HLA-DPA1','MS4A14','PIK3AP1','SH2B3','TRIB1','UBAC2','CSF1R','CD74','CX3CR1','SPARC','SELPL','CD11B','F4/80','ADGRE1','EMR1','B2M','H2-D1','H2-K1','H2-OA','H2-DMA','STMN1','TUBB5','TUBA1B','CDK1','TOP2A','CRYBB1','CST3','PROS1','CSF1','MCM5','IFIT3','IFITM3','CCL3','CCL12','H2-AA','H2-AB1','MHCII'),
+  Macrophage = c('CD14','AIF1','FCER1G','FCGR3A','TYROBP','CSF1R','CD11B','MRC1','C1QA','CD68','APOE','LGALS3','IFITM2','S100A6','IFITM3','CD163','IL1RN','VEGFA','TGA4','TMEM119','MARCO'),
+  Monocyte = c('S100A11','ITGA4','HP','EMILIN2','SELL','GDA','LY6C2','TGFBI','PF4','DAB2','F13A1','APOE','MS4A7','MRC1','CCR2','LY6I'),
+  Endothelial_cell = c('CLDN5','MCAM','VCAM1','FLT1','PECAM1','APOLD1','POLD1','CD34','AMBP','ESAM','CD146','CD31'),
+  Pericytes = c('PDGFRB','RGS5','ANPEP','VTN','MCAM','CSPG4','ACTA2','CCL5','CD146'),
+  GBM = c('CD24','SOX11','DCX','PROM1','CD44','CD15','A2B5','L1CAM','SOX2','OLIG2','MYC','NESTIN','SSEA-1','RCOR2','LSD1','ASCL1','SALL2','POU3F2','CD90','GPD1','LGR5','B23','CD133','NPM1','TMSB4X','VIM','IPCEF1','ATP1A2','MTSS1','S100A10','HTRA1','DHRS9','TPI1','SNX22','FCGBP','TMSB10','CCL3','SLC6A1','SMOC1','SEC61G','TGFBI','CDR1','RPL41','EGR3','OMG','LDHA','P2RY12','SPOCK1','NAMPT','C1QL2','PTN','CCL4','PDZD2','LGALS1','CLDN10'),
+  T_cell = c('FOXP3','CD2','CD3D','CD3E','CD3G','CD3','CD4','CD8','CSF1R'),
+  Myeloid = c('CSF1R','HLA-DRA','C1QA','CD53','CD74'),
+  B_cell = c('CD19')
+)
+
+
+
+proj <- addGeneScoreMatrix(proj, force = TRUE)
+
+
+p <- plotEmbedding(
+  ArchRProj = proj,
+  colorBy = "GeneScoreMatrix",
+  name = markerGenesList,
+  embedding = "UMAP",
+  continuousSet = "blueYellow",
+  ncol = 4
+)
+p
