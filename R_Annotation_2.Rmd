@@ -32,3 +32,17 @@ p <- plotEmbedding(
   ncol = 4
 )
 p
+
+Marker <- plotMarkers(
+  seMarker = getMarkerFeatures(
+    ArchRProj = proj,
+    useMatrix = "GeneScoreMatrix",
+    groupBy = "celltype", 
+    bias = c("TSSEnrichment", "log10(nFrags)"),
+    testMethod = "wilcoxon"
+  ),
+  markers = markerGenesList,
+  n = 10,
+  cutOff = "FDR <= 0.05 & Log2FC >= 0.25"
+)
+Marker
